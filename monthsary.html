@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy 2nd Monthsary 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,700;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --deep: #1a0a1e;
+    --rose: #c8617a;
+    --gold: #d4a96a;
+    --blush: #f2c0c8;
+    --mist: #e8ddf5;
+    --ink: #2c1a2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── CANVAS STARS ── */
+  #stars-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── FLOATING PETALS ── */
+  .petal-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -60px;
+    font-size: 1.1rem;
+    opacity: 0;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1);   opacity: 0; }
+    5%   { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg) scale(0.4); opacity: 0; }
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .page { position: relative; z-index: 2; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,97,122,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid rgba(212,169,106,0.4);
+    color: var(--gold);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.4rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.3s forwards;
+    backdrop-filter: blur(4px);
+    background: rgba(212,169,106,0.06);
+  }
+
+  .hero-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 20vw, 14rem);
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--blush) 50%, var(--rose) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+    letter-spacing: -0.03em;
+    filter: drop-shadow(0 0 40px rgba(200,97,122,0.3));
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--blush);
+    margin-top: -0.5rem;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 300;
+    color: var(--mist);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.1s forwards;
+    margin-bottom: 3rem;
+  }
+
+  .scroll-cue {
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .scroll-cue .line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, var(--rose));
+    animation: pulseDown 2s ease-in-out infinite;
+  }
+  @keyframes pulseDown {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50%       { transform: scaleY(1.3); opacity: 1; }
+  }
+
+  /* ── DIVIDER ── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    opacity: 0.5;
+    letter-spacing: 0.8em;
+    margin: 1rem 0;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(212,169,106,0.4), transparent);
+  }
+
+  .letter-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(200,97,122,0.07) 100%);
+    border: 1px solid rgba(212,169,106,0.15);
+    border-radius: 4px;
+    padding: 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-card::before {
+    content: '\201C';
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: rgba(212,169,106,0.1);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .letter-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    line-height: 2;
+    color: rgba(253,246,236,0.88);
+    font-weight: 300;
+    margin-bottom: 1.4rem;
+  }
+  .letter-card p:last-child { margin-bottom: 0; }
+  .letter-card em {
+    color: var(--blush);
+    font-style: italic;
+  }
+  .letter-card strong {
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* ── CHALLENGES GRID ── */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .challenge-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 1.8rem 1.6rem;
+    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    cursor: default;
+  }
+  .challenge-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,97,122,0.3);
+    background: rgba(200,97,122,0.07);
+  }
+  .challenge-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .challenge-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--blush);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.03em;
+  }
+  .challenge-desc {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: rgba(253,246,236,0.55);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PROMISE SECTION ── */
+  .promise-list {
+    list-style: none;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.8;
+    color: rgba(253,246,236,0.82);
+  }
+  .promise-list li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.6rem;
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 5rem 2rem 7rem;
+  }
+  .closing-heart {
+    font-size: 3rem;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.18); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.1); }
+    56%       { transform: scale(1); }
+  }
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: var(--blush);
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+  .closing-sig {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(212,169,106,0.6);
+  }
+
+  /* ── GLOW LINE ── */
+  .glow-line {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+    margin: 0 auto 2.5rem;
+  }
+
+  /* ── UTIL ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .letter-card { padding: 2rem 1.5rem; }
+    .challenges-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- Floating petals -->
+<div class="petal-wrap" id="petals"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">♡ &nbsp; April 20, 2026 &nbsp; ♡</div>
+    <div class="hero-number">2</div>
+    <div class="hero-sub">Months of You &amp; Me</div>
+    <div class="hero-title">Happy 2nd Monthsary, My Love</div>
+    <div class="scroll-cue" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">
+      <span class="line"></span>
+      <span>Read our story</span>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <div class="section-label reveal">A Letter From the Heart</div>
+    <div class="letter-card reveal">
+      <p>Two months. Sixty days. <em>One thousand four hundred and forty hours</em> of choosing each other — and somehow, it still feels like we're only at the beginning of something beautifully immense.</p>
+
+      <p>We didn't walk into this on a smooth road. We walked in <strong>hand-in-hand, knowing it would be rough</strong> — and we walked in anyway. That is what makes us remarkable. Not the absence of difficulty, but the presence of our courage to face it <em>together</em>.</p>
+
+      <p>You have seen me on the days I was not easy to love — the days I was distant, or anxious, or too tired to speak — and you stayed. Not out of obligation. Out of <strong>choice</strong>. Out of something that is growing deeper every single day.</p>
+
+      <p>Every challenge we have weathered in these two months has not weakened us. It has <em>revealed</em> us — shown us what we are made of, individually and as one. We have argued and apologised. We have laughed until we forgot the argument. We have been uncertain, and then certain again. <strong>That is not weakness. That is love, doing its real work.</strong></p>
+
+      <p>So here is to two months of being real, of being raw, of being <em>genuinely</em> us — and to every month ahead, where I will keep showing up for you, exactly as I am, and hope that is always, always enough.</p>
+
+      <p style="margin-top: 2rem; font-style: italic; color: var(--gold);">With all of my heart,&nbsp; &nbsp;Always. ♡</p>
+    </div>
+  </section>
+
+  <div class="ornament reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <!-- CHALLENGES -->
+  <section id="challenges">
+    <div class="section-label reveal">What We've Overcome</div>
+    <p class="reveal" style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.9; color:rgba(253,246,236,0.7); margin-bottom:0.5rem;">
+      Every great love story has its trials. Ours is no different — and we wear ours with quiet pride.
+    </p>
+    <div class="challenges-grid">
+      <div class="challenge-card reveal">
+        <span class="challenge-icon">🌊</span>
+        <div class="challenge-title">Distance &amp; Silence</div>
+        <div class="challenge-desc">The miles and the quiet moments between messages — we bridged them with trust, not anxiety.</div>
+      </div>
+      <div class="challenge-card reveal">
+        <span class="challenge-icon">🌩</span>
+        <div class="challenge-title">Misunderstandings</div>
+        <div class="challenge-desc">Words lost in translation, feelings misread — we learned to speak more gently and listen more deeply.</div>
+      </div>
+      <div class="challenge-card reveal">
+        <span class="challenge-icon">⚖️</span>
+        <div class="challenge-title">Balancing Worlds</div>
+        <div class="challenge-desc">Life outside of us — work, family, responsibilities — yet we always carved out space for each other.</div>
+      </div>
+      <div class="challenge-card reveal">
+        <span class="challenge-icon">🕯</span>
+        <div class="challenge-title">Moments of Doubt</div>
+        <div class="challenge-desc">The quiet 2 a.m. fears that ask "is this right?" — answered every time with a simple, steady yes.</div>
+      </div>
+      <div class="challenge-card reveal">
+        <span class="challenge-icon">🧩</span>
+        <div class="challenge-title">Learning Each Other</div>
+        <div class="challenge-desc">Two different people, two different worlds — slowly learning how to fit, beautifully and imperfectly.</div>
+      </div>
+      <div class="challenge-card reveal">
+        <span class="challenge-icon">🌱</span>
+        <div class="challenge-title">Growing Together</div>
+        <div class="challenge-desc">Not growing apart as individuals, but growing toward each other — becoming better because of each other.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <!-- PROMISES -->
+  <section id="promises">
+    <div class="section-label reveal">What I Promise You</div>
+    <ul class="promise-list">
+      <li class="reveal">To never stop choosing you, even on the days it demands everything I have.</li>
+      <li class="reveal">To fight <em>for</em> us, never <em>with</em> us — to make sure every disagreement brings us closer, not further apart.</li>
+      <li class="reveal">To be your safe place in a world that is not always gentle.</li>
+      <li class="reveal">To celebrate you in the smallest moments — not just the milestones, but the ordinary Tuesdays too.</li>
+      <li class="reveal">To keep growing, and to grow <em>toward</em> you, always.</li>
+      <li class="reveal">To remind you, again and again, that <strong>loving you is one of the best decisions I have ever made.</strong></li>
+    </ul>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="glow-line"></div>
+    <div class="closing-heart reveal">♡</div>
+    <div class="closing-quote reveal">
+      "Two months is not a long time.<br/>
+      But with you, it already feels<br/>like <em>home</em>."
+    </div>
+    <div class="closing-sig reveal" style="margin-top:2rem;">Happy 2nd Monthsary &nbsp;✦&nbsp; Forever in progress</div>
+  </div>
+
+</div>
+
+<script>
+// ── STARFIELD ──
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function initStars() {
+  stars = Array.from({ length: 160 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.2 + 0.2,
+    a: Math.random(),
+    speed: Math.random() * 0.4 + 0.1,
+    phase: Math.random() * Math.PI * 2,
+  }));
+}
+initStars();
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    const alpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(253,246,236,${alpha * s.a})`;
+    ctx.fill();
+  });
+}
+
+function loop(t) {
+  drawStars(t / 1000);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ── PETALS ──
+const petalWrap = document.getElementById('petals');
+const petalSymbols = ['🌸', '🌺', '✿', '❀', '🌷'];
+for (let i = 0; i < 22; i++) {
+  const el = document.createElement('span');
+  el.className = 'petal';
+  el.textContent = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+  el.style.cssText = `
+    left: ${Math.random() * 100}%;
+    font-size: ${0.6 + Math.random() * 0.9}rem;
+    animation-duration: ${7 + Math.random() * 12}s;
+    animation-delay: ${Math.random() * 15}s;
+    opacity: 0;
+  `;
+  petalWrap.appendChild(el);
+}
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
